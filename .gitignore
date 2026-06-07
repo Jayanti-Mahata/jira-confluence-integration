@@ -5,6 +5,11 @@ config/config.json
 # Output files
 output/
 
+# Documentation files (keeping only README.md and USE_CASES.md)
+docs/GITHUB_SETUP.md
+docs/SECURITY.md
+docs/project-requirement.txt
+
 # Python
 __pycache__/
 *.py[cod]
