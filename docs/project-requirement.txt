@@ -1,0 +1,93 @@
+I need you to create a complete Jira/Confluence integration setup that lets me ask you questions about tickets and you'll automatically fetch context.
+
+
+CREATE THESE FILES:
+
+
+1. context_fetcher_py - Python script that:
+	- Connects to Jira and Confluence using Personal Access Token (PAT) OR API token
+	- Supports both Cloud (*-atlassian.net) and Server (self-hosted) instances
+	- Fetches full ticket details: description, status, assignee, subtasks, comments, linked issues, custom fields
+	- Searches Jira using JOL
+	- Fetches Confluence pages by space and title
+	- Handles SSL certificates (both valid and self-signed)
+	- Uses atlassian-python-api library
+	- CLI arguments: --ticket, --search, --space, --page-title, --output
+
+
+2. config.template.json - Template with this structure:
+{
+  "jira": {
+	"ur1" : "https://your-jira-url.com",
+	"email" : "your-email@company.com",
+	"api_token" : "YOUR_TOKEN HERE",
+	"auth_type" : "pat"
+  },
+  "confluence": {
+	"url" : "https://your-confluence-url.com",
+	"email" : "your-email@company.com",
+	"api_token" : "YOUR_TOKEN_HERE",
+	"auth_type" : "pat"
+  }
+}
+
+
+3. requirements.txt - Just: atlassian-python-api>=4.0.0
+
+
+4. README.md - Include:
+ - Quick start: copy config.template.json to config.json, fill in URLs/email/token
+ - How to get API tokens for Cloud: https://id.atlassian.com/manage-profile/security/api-tokens
+ - How to get PAT for Server: Jira profile → Personal Access Tokens
+ - Usage examples
+ - Troubleshooting (auth errors, SSL issues)
+
+
+5. setup.ps1 (Windows) OR setup.sh (Unix) - Script that:
+ - Checks Python installation
+ - Installs dependencies: pip install -r requirements.txt
+ - Copies config.template.json to config.json
+ - Prompts user for: Jira URL, Confluence URL, Email, Auth type (pat/basic)
+ - Leaves token fields empty with instructions to fill manually
+ - Tests connection after user confirms tokens are added
+
+
+TECHNICAL REQUIREMENTS:
+ - Auto-detect Cloud vs Server from URL (*.atlassian.net = Cloud)
+ - For PAT (Server): use token= parameter, cloud=False, verify_ssl=False
+ - For Basic (Cloud): use username=/password= parameters, cloud-True
+ - Suppress SSL warnings: urllib3.disable_warnings()
+ - Handle missing config.json with helpful error message
+ - Format output cleanly for AI consumption
+ - Support saving output to file with --output flag
+
+
+AUTHENTICATION LOGIC:
+ - If auth_type="pat": Use token authentication (Bearer token)
+ - If auth_type="basic": Use username/password authentication
+ - If URL contains "atlassian.net": Suggest auth_type="basic"
+ - Otherwise: Suggest auth type="pat"
+
+
+ERROR HANDLING:
+ - Config file not found → Show how to create from template
+ - 401 Unauthorized → Check token and auth_type
+ - SSL errors → Suggest verify_ssl=false in config
+ - Connection errors → Check URLs and network
+
+
+AFTER SETUP WORKFLOW:
+User asks: "Help with ticket PROJ-123"
+You automatically:
+1. Run: python context_fetcher.py --ticket PROJ-123
+2. Read the output
+3. Provide analysis/test cases/assistance
+
+
+Make everything beginner-friendly with clear instructions. User should only need to:
+1. Run setup script
+2. Paste their token into config.json
+3. Start asking you questions about tickets
+
+
+Create all files now with complete, production-ready code.

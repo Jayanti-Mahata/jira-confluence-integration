@@ -1,0 +1,14 @@
+{
+  "jira": {
+    "url": "https://your-jira-url.com",
+    "email": "your-email@company.com",
+    "api_token": "YOUR_TOKEN_HERE",
+    "auth_type": "pat"
+  },
+  "confluence": {
+    "url": "https://your-confluence-url.com",
+    "email": "your-email@company.com",
+    "api_token": "YOUR_TOKEN_HERE",
+    "auth_type": "pat"
+  }
+}
